@@ -15,6 +15,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { Badge } from '@/components/ui/Badge'
+import { useLanguage } from '@/contexts/LanguageContext'
 import { formatDate } from '@/lib/utils'
 
 const mockUser = {
@@ -35,6 +36,7 @@ const mockUser = {
 }
 
 export default function ProfilePage() {
+  const { t } = useLanguage()
   const [isEditing, setIsEditing] = useState(false)
   const [formData, setFormData] = useState({
     name: mockUser.name,
@@ -78,23 +80,23 @@ export default function ProfilePage() {
       {}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900">Profile</h1>
-          <p className="text-gray-600">Manage your personal information</p>
+          <h1 className="text-2xl font-semibold text-gray-900">{t('profile.title')}</h1>
+          <p className="text-gray-600">{t('profile.subtitle')}</p>
         </div>
         {!isEditing ? (
           <Button onClick={() => setIsEditing(true)}>
             <PencilIcon className="h-4 w-4 mr-2" />
-            Edit Profile
+            {t('profile.edit')}
           </Button>
         ) : (
           <div className="flex space-x-2">
             <Button onClick={handleSave}>
               <CheckIcon className="h-4 w-4 mr-2" />
-              Save
+              {t('profile.save')}
             </Button>
             <Button variant="outline" onClick={handleCancel}>
               <XMarkIcon className="h-4 w-4 mr-2" />
-              Cancel
+              {t('profile.cancel')}
             </Button>
           </div>
         )}
@@ -103,7 +105,7 @@ export default function ProfilePage() {
       {}
       <Card>
         <CardHeader>
-          <CardTitle>Personal Information</CardTitle>
+          <CardTitle>{t('profile.personalInfo')}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex items-start space-x-6">
@@ -117,33 +119,33 @@ export default function ProfilePage() {
               {isEditing ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <Input
-                    label="Full Name"
+                    label={t('profile.fullName')}
                     value={formData.name}
                     onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
                   />
                   <Input
-                    label="Phone Number"
+                    label={t('profile.phone')}
                     value={formData.phone}
                     onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
                   />
                   <Input
-                    label="Emergency Contact"
+                    label={t('profile.emergencyContact')}
                     value={formData.emergencyContact}
                     onChange={(e) => setFormData(prev => ({ ...prev, emergencyContact: e.target.value }))}
                   />
                   <div className="grid grid-cols-3 gap-2">
                     <Input
-                      label="Village"
+                      label={t('profile.village')}
                       value={formData.village}
                       onChange={(e) => setFormData(prev => ({ ...prev, village: e.target.value }))}
                     />
                     <Input
-                      label="Block"
+                      label={t('profile.block')}
                       value={formData.block}
                       onChange={(e) => setFormData(prev => ({ ...prev, block: e.target.value }))}
                     />
                     <Input
-                      label="District"
+                      label={t('profile.district')}
                       value={formData.district}
                       onChange={(e) => setFormData(prev => ({ ...prev, district: e.target.value }))}
                     />
@@ -161,7 +163,7 @@ export default function ProfilePage() {
                       <div className="flex items-center space-x-3">
                         <PhoneIcon className="h-5 w-5 text-gray-400" />
                         <div>
-                          <p className="text-sm font-medium text-gray-700">Phone</p>
+                          <p className="text-sm font-medium text-gray-700">{t('profile.phone')}</p>
                           <p className="text-sm text-gray-900">{mockUser.phone}</p>
                         </div>
                       </div>
@@ -169,9 +171,9 @@ export default function ProfilePage() {
                       <div className="flex items-center space-x-3">
                         <CalendarIcon className="h-5 w-5 text-gray-400" />
                         <div>
-                          <p className="text-sm font-medium text-gray-700">Date of Birth</p>
+                          <p className="text-sm font-medium text-gray-700">{t('profile.dob')}</p>
                           <p className="text-sm text-gray-900">
-                            {formatDate(mockUser.dob)} ({calculateAge(mockUser.dob)} years)
+                            {formatDate(mockUser.dob)} ({calculateAge(mockUser.dob)} {t('profile.years')})
                           </p>
                         </div>
                       </div>
@@ -179,8 +181,8 @@ export default function ProfilePage() {
                       <div className="flex items-center space-x-3">
                         <HeartIcon className="h-5 w-5 text-gray-400" />
                         <div>
-                          <p className="text-sm font-medium text-gray-700">Gender</p>
-                          <p className="text-sm text-gray-900 capitalize">{mockUser.sex}</p>
+                          <p className="text-sm font-medium text-gray-700">{t('profile.gender')}</p>
+                          <p className="text-sm text-gray-900">{t(`profile.${mockUser.sex}`)}</p>
                         </div>
                       </div>
                     </div>
@@ -189,7 +191,7 @@ export default function ProfilePage() {
                       <div className="flex items-center space-x-3">
                         <MapPinIcon className="h-5 w-5 text-gray-400" />
                         <div>
-                          <p className="text-sm font-medium text-gray-700">Address</p>
+                          <p className="text-sm font-medium text-gray-700">{t('profile.address')}</p>
                           <p className="text-sm text-gray-900">
                             {mockUser.address.village}, {mockUser.address.block}, {mockUser.address.district}
                           </p>
@@ -199,7 +201,7 @@ export default function ProfilePage() {
                       <div className="flex items-center space-x-3">
                         <PhoneIcon className="h-5 w-5 text-gray-400" />
                         <div>
-                          <p className="text-sm font-medium text-gray-700">Emergency Contact</p>
+                          <p className="text-sm font-medium text-gray-700">{t('profile.emergencyContact')}</p>
                           <p className="text-sm text-gray-900">{mockUser.emergencyContact}</p>
                         </div>
                       </div>
@@ -207,7 +209,7 @@ export default function ProfilePage() {
                       <div className="flex items-start space-x-3">
                         <UserIcon className="h-5 w-5 text-gray-400" />
                         <div>
-                          <p className="text-sm font-medium text-gray-700">Languages</p>
+                          <p className="text-sm font-medium text-gray-700">{t('profile.languages')}</p>
                           <div className="flex flex-wrap gap-1 mt-1">
                             {mockUser.languages.map((lang) => (
                               <Badge key={lang} variant="default" size="sm">
@@ -229,21 +231,21 @@ export default function ProfilePage() {
       {}
       <Card>
         <CardHeader>
-          <CardTitle>Account Information</CardTitle>
+          <CardTitle>{t('profile.accountInfo')}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
             <div className="flex justify-between items-center">
-              <span className="text-sm font-medium text-gray-700">Account Created</span>
+              <span className="text-sm font-medium text-gray-700">{t('profile.accountCreated')}</span>
               <span className="text-sm text-gray-900">{formatDate(mockUser.createdAt)}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-sm font-medium text-gray-700">Account Status</span>
-              <Badge variant="success">Active</Badge>
+              <span className="text-sm font-medium text-gray-700">{t('profile.accountStatus')}</span>
+              <Badge variant="success">{t('profile.active')}</Badge>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-sm font-medium text-gray-700">Data Sync</span>
-              <Badge variant="success">Up to date</Badge>
+              <span className="text-sm font-medium text-gray-700">{t('profile.dataSync')}</span>
+              <Badge variant="success">{t('profile.upToDate')}</Badge>
             </div>
           </div>
         </CardContent>
@@ -252,32 +254,32 @@ export default function ProfilePage() {
       {}
       <Card>
         <CardHeader>
-          <CardTitle>Privacy & Consent</CardTitle>
+          <CardTitle>{t('profile.privacyConsent')}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-900">Data Sharing Consent</p>
-                <p className="text-sm text-gray-500">Allow sharing health data with doctors</p>
+                <p className="text-sm font-medium text-gray-900">{t('profile.dataSharingConsent')}</p>
+                <p className="text-sm text-gray-500">{t('profile.dataSharing')}</p>
               </div>
-              <Badge variant="success">Granted</Badge>
+              <Badge variant="success">{t('profile.granted')}</Badge>
             </div>
             
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-900">Telemedicine Consent</p>
-                <p className="text-sm text-gray-500">Consent for remote consultations</p>
+                <p className="text-sm font-medium text-gray-900">{t('profile.telemedicineConsent')}</p>
+                <p className="text-sm text-gray-500">{t('profile.telemedicine')}</p>
               </div>
-              <Badge variant="success">Granted</Badge>
+              <Badge variant="success">{t('profile.granted')}</Badge>
             </div>
             
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-900">Records Access</p>
-                <p className="text-sm text-gray-500">Allow access to medical history</p>
+                <p className="text-sm font-medium text-gray-900">{t('profile.recordsAccess')}</p>
+                <p className="text-sm text-gray-500">{t('profile.recordsAccessDesc')}</p>
               </div>
-              <Badge variant="success">Granted</Badge>
+              <Badge variant="success">{t('profile.granted')}</Badge>
             </div>
           </div>
         </CardContent>
@@ -286,18 +288,18 @@ export default function ProfilePage() {
       {}
       <Card className="border-red-200 bg-red-50">
         <CardHeader>
-          <CardTitle className="text-red-800">Emergency Information</CardTitle>
+          <CardTitle className="text-red-800">{t('profile.emergencyInfo')}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-2">
             <p className="text-sm text-red-700">
-              <span className="font-medium">Emergency Contact:</span> {mockUser.emergencyContact}
+              <span className="font-medium">{t('profile.emergencyContact')}:</span> {mockUser.emergencyContact}
             </p>
             <p className="text-sm text-red-700">
-              <span className="font-medium">Nabha Civil Hospital:</span> 01763-222222
+              <span className="font-medium">{t('profile.hospitalPhone')}:</span> 01763-222222
             </p>
             <p className="text-sm text-red-700">
-              <span className="font-medium">Punjab Health Helpline:</span> 104
+              <span className="font-medium">{t('profile.healthHelpline')}:</span> 104
             </p>
           </div>
         </CardContent>

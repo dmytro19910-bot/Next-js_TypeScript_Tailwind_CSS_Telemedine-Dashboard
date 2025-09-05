@@ -14,22 +14,25 @@ import {
   HeartIcon
 } from '@heroicons/react/24/outline'
 import { cn } from '@/lib/utils'
+import { useLanguage } from '@/contexts/LanguageContext'
+import { LanguageSwitcher } from './LanguageSwitcher'
 
 interface LayoutProps {
   children: React.ReactNode
 }
 
-const navigation = [
-  { name: 'Dashboard', href: '/', icon: HomeIcon },
-  { name: 'Appointments', href: '/appointments', icon: CalendarIcon },
-  { name: 'Health Records', href: '/records', icon: DocumentTextIcon },
-  { name: 'Pharmacies', href: '/pharmacies', icon: BuildingStorefrontIcon },
-  { name: 'Profile', href: '/profile', icon: UserIcon },
-]
-
 export function Layout({ children }: LayoutProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const pathname = usePathname()
+  const { t } = useLanguage()
+
+  const navigation = [
+    { name: t('navigation.dashboard'), href: '/', icon: HomeIcon },
+    { name: t('navigation.appointments'), href: '/appointments', icon: CalendarIcon },
+    { name: t('navigation.records'), href: '/records', icon: DocumentTextIcon },
+    { name: t('navigation.pharmacies'), href: '/pharmacies', icon: BuildingStorefrontIcon },
+    { name: t('navigation.profile'), href: '/profile', icon: UserIcon },
+  ]
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -138,13 +141,13 @@ export function Layout({ children }: LayoutProps) {
           <div className="flex flex-1 justify-between">
             <div className="flex items-center">
               <h1 className="text-lg font-semibold text-gray-900">
-                {navigation.find(item => item.href === pathname)?.name || 'Dashboard'}
+                {navigation.find(item => item.href === pathname)?.name || t('navigation.dashboard')}
               </h1>
             </div>
             
             <div className="flex items-center gap-x-4">
-              {}
-              <div className="h-2 w-2 rounded-full bg-green-400" title="Online" />
+              <LanguageSwitcher />
+              <div className="h-2 w-2 rounded-full bg-green-400" title={t('dashboard.online')} />
             </div>
           </div>
         </div>

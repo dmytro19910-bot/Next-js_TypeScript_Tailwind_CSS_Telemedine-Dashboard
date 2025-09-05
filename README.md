@@ -63,6 +63,60 @@ Key libraries and utilities:
 - `next-pwa` ^5 + `workbox-webpack-plugin` ^7 — PWA/offline support
 - `class-variance-authority`, `clsx` — utility helpers for class names and CVA patterns
 
+## 🌐 Multilingual Support
+
+The application supports three languages with real-time switching:
+
+- **English** - Default language for urban users and administrators
+- **हिन्दी (Hindi)** - For broader Indian user base  
+- **ਪੰਜਾਬੀ (Punjabi)** - Primary language for rural Punjab users
+
+### Language Features
+
+- **Dynamic Language Switching** - Users can switch languages instantly using the dropdown in the top navigation
+- **Persistent Preference** - Selected language is saved in localStorage and restored on app restart
+- **Comprehensive Translation** - All UI text, navigation, and content is translated
+- **Fallback Support** - If a translation is missing, the app falls back to the translation key or English
+
+### Implementation
+
+- **Context-based Translation** - Uses React Context API for state management
+- **Translation Files** - JSON files in `/public/messages/` for each language
+- **Custom Hook** - `useLanguage()` hook provides translation function `t()`
+- **Accessible Language Switcher** - Dropdown component with native language names
+
+### Usage Example
+
+```tsx
+import { useLanguage } from '@/contexts/LanguageContext'
+
+function MyComponent() {
+  const { t, locale, setLocale } = useLanguage()
+  
+  return (
+    <div>
+      <h1>{t('dashboard.welcome')}</h1>
+      <p>{t('dashboard.subtitle')}</p>
+    </div>
+  )
+}
+```
+
+### Translation Keys Structure
+
+```json
+{
+  "navigation": {
+    "dashboard": "Dashboard",
+    "appointments": "Appointments"
+  },
+  "dashboard": {
+    "welcome": "Welcome to Nabha Telemedicine",
+    "subtitle": "Access healthcare from your village"
+  }
+}
+```
+
 If you update dependencies, update the versions above to keep the README accurate.
 
 ## Project structure
@@ -85,7 +139,11 @@ telemedicine-frontend/
 │  ├─ manifest.json
 │  ├─ next.svg
 │  ├─ vercel.svg
-│  └─ window.svg
+│  ├─ window.svg
+│  └─ messages/
+│     ├─ en.json
+│     ├─ hi.json
+│     └─ pa.json
 └─ src/
    ├─ app/
    │  ├─ favicon.ico
@@ -102,11 +160,14 @@ telemedicine-frontend/
    │     └─ page.tsx
    ├─ components/
    │  ├─ Layout.tsx
+   │  ├─ LanguageSwitcher.tsx
    │  └─ ui/
    │     ├─ Badge.tsx
    │     ├─ Button.tsx
    │     ├─ Card.tsx
    │     └─ Input.tsx
+   ├─ contexts/
+   │  └─ LanguageContext.tsx
    ├─ lib/
    │  └─ utils.ts
    └─ types/
@@ -116,6 +177,8 @@ telemedicine-frontend/
 Notes:
 - The app uses the Next.js App Router under `src/app/`. Each folder with a `page.tsx` is a route.
 - `src/components/ui/` contains small, reusable UI components used across routes.
+- `src/contexts/` contains React context providers for global state (language switching).
+- `public/messages/` contains translation files for English, Hindi, and Punjabi.
 - Static assets are in `public/` and are served at the root of the site.
 
 Files worth checking for configuration remain:

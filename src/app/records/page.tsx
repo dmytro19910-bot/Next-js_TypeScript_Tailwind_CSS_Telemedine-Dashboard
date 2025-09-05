@@ -8,6 +8,7 @@ import {
 } from '@heroicons/react/24/outline'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
+import { useLanguage } from '@/contexts/LanguageContext'
 import { formatDateTime } from '@/lib/utils'
 import type { HealthRecord, VisitPayload, VitalsPayload, MedicationPayload, LabResultPayload } from '@/types'
 
@@ -98,12 +99,14 @@ const getRecordColor = (type: HealthRecord['recordType']): BadgeVariant => {
 }
 
 export default function HealthRecordsPage() {
+  const { t } = useLanguage()
+  
   return (
     <div className="space-y-6">
       {}
       <div>
-        <h1 className="text-2xl font-semibold text-gray-900">Health Records</h1>
-        <p className="text-gray-600">Your complete medical history</p>
+        <h1 className="text-2xl font-semibold text-gray-900">{t('records.title')}</h1>
+        <p className="text-gray-600">{t('records.subtitle')}</p>
       </div>
 
       {}
@@ -114,7 +117,7 @@ export default function HealthRecordsPage() {
             <p className="text-2xl font-semibold text-gray-900">
               {mockHealthRecords.filter(r => r.recordType === 'visit').length}
             </p>
-            <p className="text-sm text-gray-600">Visits</p>
+            <p className="text-sm text-gray-600">{t('records.visits')}</p>
           </CardContent>
         </Card>
         
@@ -124,7 +127,7 @@ export default function HealthRecordsPage() {
             <p className="text-2xl font-semibold text-gray-900">
               {mockHealthRecords.filter(r => r.recordType === 'vitals').length}
             </p>
-            <p className="text-sm text-gray-600">Vitals</p>
+            <p className="text-sm text-gray-600">{t('records.vitals')}</p>
           </CardContent>
         </Card>
         
@@ -134,7 +137,7 @@ export default function HealthRecordsPage() {
             <p className="text-2xl font-semibold text-gray-900">
               {mockHealthRecords.filter(r => r.recordType === 'medication').length}
             </p>
-            <p className="text-sm text-gray-600">Medications</p>
+            <p className="text-sm text-gray-600">{t('records.medications')}</p>
           </CardContent>
         </Card>
         
@@ -144,7 +147,7 @@ export default function HealthRecordsPage() {
             <p className="text-2xl font-semibold text-gray-900">
               {mockHealthRecords.filter(r => r.recordType === 'lab_result').length}
             </p>
-            <p className="text-sm text-gray-600">Lab Results</p>
+            <p className="text-sm text-gray-600">{t('records.labResults')}</p>
           </CardContent>
         </Card>
       </div>
@@ -152,7 +155,7 @@ export default function HealthRecordsPage() {
       {}
       <Card>
         <CardHeader>
-          <CardTitle>Medical Timeline</CardTitle>
+          <CardTitle>{t('records.timeline')}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
@@ -172,14 +175,14 @@ export default function HealthRecordsPage() {
                       <div className="flex items-center justify-between mb-2">
                         <div>
                           <p className="font-medium text-gray-900">
-                            {record.recordType.charAt(0).toUpperCase() + record.recordType.slice(1).replace('_', ' ')}
+                            {t(`records.${record.recordType}`)}
                           </p>
                           <p className="text-sm text-gray-500">
                             By {record.createdBy} • {formatDateTime(record.createdAt)}
                           </p>
                         </div>
                         <Badge variant={getRecordColor(record.recordType)}>
-                          {record.recordType.replace('_', ' ')}
+                          {t(`records.${record.recordType}`)}
                         </Badge>
                       </div>
                       
@@ -189,8 +192,8 @@ export default function HealthRecordsPage() {
                                       const payload = record.payload as VisitPayload
                                       return (
                                         <div className="space-y-2">
-                                          <p><span className="font-medium">Diagnosis:</span> {payload.diagnosis}</p>
-                                          <p><span className="font-medium">Prescription:</span> {payload.prescription}</p>
+                                          <p><span className="font-medium">{t('records.diagnosis')}:</span> {payload.diagnosis}</p>
+                                          <p><span className="font-medium">{t('records.prescription')}:</span> {payload.prescription}</p>
                                           <div>
                                             <span className="font-medium">Vitals:</span>
                                             <div className="ml-4 text-sm">
@@ -224,9 +227,9 @@ export default function HealthRecordsPage() {
                             const payload = record.payload as MedicationPayload
                             return (
                               <div className="space-y-1">
-                                <p><span className="font-medium">Medicine:</span> {payload.medication}</p>
-                                <p><span className="font-medium">Dosage:</span> {payload.dosage}</p>
-                                <p><span className="font-medium">Purpose:</span> {payload.purpose}</p>
+                                <p><span className="font-medium">{t('records.medicine')}:</span> {payload.medication}</p>
+                                <p><span className="font-medium">{t('records.dosage')}:</span> {payload.dosage}</p>
+                                <p><span className="font-medium">{t('records.purpose')}:</span> {payload.purpose}</p>
                               </div>
                             )
                           })()
@@ -237,10 +240,10 @@ export default function HealthRecordsPage() {
                             const payload = record.payload as LabResultPayload
                             return (
                               <div className="space-y-2">
-                                <p><span className="font-medium">Test:</span> {payload.testType}</p>
-                                <p><span className="font-medium">Status:</span> {payload.status}</p>
+                                <p><span className="font-medium">{t('records.test')}:</span> {payload.testType}</p>
+                                <p><span className="font-medium">{t('records.status')}:</span> {payload.status}</p>
                                 <div>
-                                  <span className="font-medium">Results:</span>
+                                  <span className="font-medium">{t('records.results')}:</span>
                                   <div className="ml-4 text-sm">
                                     {Object.entries(payload.results).map(([test, result]) => (
                                       <p key={test}>{test}: {result}</p>
@@ -255,7 +258,7 @@ export default function HealthRecordsPage() {
                       
                       {record.syncedAt && (
                         <p className="text-xs text-gray-400 mt-2">
-                          Synced: {formatDateTime(record.syncedAt)}
+                          {t('records.synced')}: {formatDateTime(record.syncedAt)}
                         </p>
                       )}
                     </div>
@@ -274,11 +277,10 @@ export default function HealthRecordsPage() {
             <DocumentTextIcon className="h-5 w-5 text-green-600 mt-0.5" />
             <div>
               <p className="text-sm font-medium text-green-800">
-                Offline Access Available
+                {t('records.offlineAccess')}
               </p>
               <p className="text-sm text-green-700 mt-1">
-                Your health records are stored locally and available even without internet connection. 
-                They sync automatically when you&apos;re online.
+                {t('records.offlineDesc')}
               </p>
             </div>
           </div>

@@ -14,6 +14,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Input } from '@/components/ui/Input'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
+import { useLanguage } from '@/contexts/LanguageContext'
 import { getTimeAgo } from '@/lib/utils'
 import type { PharmacyInventory } from '@/types'
 
@@ -87,6 +88,7 @@ const commonMedicines = [
 ]
 
 export default function PharmaciesPage() {
+  const { t } = useLanguage()
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedMedicine, setSelectedMedicine] = useState('')
 
@@ -118,8 +120,8 @@ export default function PharmaciesPage() {
     <div className="space-y-6">
       {}
       <div>
-        <h1 className="text-2xl font-semibold text-gray-900">Pharmacies</h1>
-        <p className="text-gray-600">Find medicines at nearby pharmacies</p>
+        <h1 className="text-2xl font-semibold text-gray-900">{t('pharmacies.title')}</h1>
+        <p className="text-gray-600">{t('pharmacies.subtitle')}</p>
       </div>
 
       {}
@@ -129,7 +131,7 @@ export default function PharmaciesPage() {
             <div className="relative">
               <MagnifyingGlassIcon className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
               <Input
-                placeholder="Search medicines or pharmacies..."
+                placeholder={t('pharmacies.searchPlaceholder')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10"
@@ -137,7 +139,7 @@ export default function PharmaciesPage() {
             </div>
             
             <div>
-              <p className="text-sm font-medium text-gray-700 mb-2">Common Medicines:</p>
+              <p className="text-sm font-medium text-gray-700 mb-2">{t('pharmacies.commonMedicines')}</p>
               <div className="flex flex-wrap gap-2">
                 {commonMedicines.map((medicine) => (
                   <button
@@ -183,7 +185,7 @@ export default function PharmaciesPage() {
                   </div>
                   <Button size="sm" variant="outline">
                     <PhoneIcon className="h-4 w-4 mr-1" />
-                    Call
+                    {t('pharmacies.call')}
                   </Button>
                 </div>
               </CardHeader>
@@ -211,7 +213,7 @@ export default function PharmaciesPage() {
                               <span>₹{medicine.price}</span>
                               <span className="flex items-center">
                                 <ClockIcon className="h-4 w-4 mr-1" />
-                                Updated {getTimeAgo(medicine.lastUpdatedAt)}
+                                {t('pharmacies.updated')} {getTimeAgo(medicine.lastUpdatedAt)}
                               </span>
                             </div>
                           </div>
@@ -222,12 +224,12 @@ export default function PharmaciesPage() {
                           variant={medicine.stockCount > 0 ? 'success' : 'danger'}
                         >
                           {medicine.stockCount > 0 
-                            ? `${medicine.stockCount} in stock` 
-                            : 'Out of stock'
+                            ? `${medicine.stockCount} ${t('pharmacies.inStock')}` 
+                            : t('pharmacies.outOfStock')
                           }
                         </Badge>
                         {medicine.stockCount > 0 && (
-                          <Button size="sm">Reserve</Button>
+                          <Button size="sm">{t('pharmacies.reserve')}</Button>
                         )}
                       </div>
                     </div>
@@ -240,9 +242,9 @@ export default function PharmaciesPage() {
           <Card>
             <CardContent className="text-center py-8">
               <BuildingStorefrontIcon className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-500 mb-2">No medicines found</p>
+              <p className="text-gray-500 mb-2">{t('pharmacies.noMedicinesFound')}</p>
               <p className="text-sm text-gray-400">
-                Try searching for a different medicine or contact pharmacies directly
+                {t('pharmacies.tryDifferentSearch')}
               </p>
             </CardContent>
           </Card>
@@ -256,11 +258,10 @@ export default function PharmaciesPage() {
             <ClockIcon className="h-5 w-5 text-yellow-600 mt-0.5" />
             <div>
               <p className="text-sm font-medium text-yellow-800">
-                Emergency Medicine Needed?
+                {t('pharmacies.emergencyNeeded')}
               </p>
               <p className="text-sm text-yellow-700 mt-1">
-                For urgent medications, call Nabha Civil Hospital at 01763-222222 or 
-                visit the 24/7 emergency pharmacy at Civil Hospital.
+                {t('pharmacies.emergencyInfo')}
               </p>
             </div>
           </div>
@@ -274,11 +275,10 @@ export default function PharmaciesPage() {
             <ClockIcon className="h-5 w-5 text-blue-600 mt-0.5" />
             <div>
               <p className="text-sm font-medium text-blue-800">
-                Stock Information
+                {t('pharmacies.stockInformation')}
               </p>
               <p className="text-sm text-blue-700 mt-1">
-                Medicine availability is updated by pharmacies. Please call ahead to confirm 
-                availability before visiting, especially for critical medications.
+                {t('pharmacies.stockInfo')}
               </p>
             </div>
           </div>

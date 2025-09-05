@@ -13,6 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
 import { formatDateTime } from '@/lib/utils'
+import { useLanguage } from '@/contexts/LanguageContext'
 
 const mockAppointments = [
   {
@@ -39,6 +40,8 @@ const mockStats = {
 }
 
 export default function Dashboard() {
+  const { t } = useLanguage()
+  
   return (
     <div className="space-y-6">
       {}
@@ -47,10 +50,10 @@ export default function Dashboard() {
           <HeartIcon className="h-8 w-8 text-emerald-600" />
           <div className="ml-4">
             <h2 className="text-xl font-semibold text-emerald-900">
-              Welcome to Nabha Telemedicine
+              {t('dashboard.welcome')}
             </h2>
             <p className="text-emerald-700">
-              Access healthcare from your village. Connect with doctors, manage your health records, and find medicines locally.
+              {t('dashboard.subtitle')}
             </p>
           </div>
         </div>
@@ -65,7 +68,7 @@ export default function Dashboard() {
               <p className="text-2xl font-semibold text-gray-900">
                 {mockStats.totalAppointments}
               </p>
-              <p className="text-sm text-gray-600">Total Appointments</p>
+              <p className="text-sm text-gray-600">{t('dashboard.totalAppointments')}</p>
             </div>
           </CardContent>
         </Card>
@@ -77,7 +80,7 @@ export default function Dashboard() {
               <p className="text-2xl font-semibold text-gray-900">
                 {mockStats.completedConsultations}
               </p>
-              <p className="text-sm text-gray-600">Completed</p>
+              <p className="text-sm text-gray-600">{t('dashboard.completed')}</p>
             </div>
           </CardContent>
         </Card>
@@ -89,7 +92,7 @@ export default function Dashboard() {
               <p className="text-2xl font-semibold text-gray-900">
                 {mockStats.pendingReports}
               </p>
-              <p className="text-sm text-gray-600">Pending Reports</p>
+              <p className="text-sm text-gray-600">{t('dashboard.pendingReports')}</p>
             </div>
           </CardContent>
         </Card>
@@ -101,7 +104,7 @@ export default function Dashboard() {
               <p className="text-2xl font-semibold text-gray-900">
                 {mockStats.nearbyPharmacies}
               </p>
-              <p className="text-sm text-gray-600">Nearby Pharmacies</p>
+              <p className="text-sm text-gray-600">{t('dashboard.nearbyPharmacies')}</p>
             </div>
           </CardContent>
         </Card>
@@ -110,39 +113,39 @@ export default function Dashboard() {
       {}
       <Card>
         <CardHeader>
-          <CardTitle>Quick Actions</CardTitle>
+          <CardTitle>{t('dashboard.quickActions')}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Button className="justify-start h-auto p-4" variant="outline">
               <div className="text-left">
                 <CalendarIcon className="h-6 w-6 mb-2" />
-                <div className="font-medium">Book Appointment</div>
-                <div className="text-sm text-gray-500">Schedule a consultation</div>
+                <div className="font-medium">{t('dashboard.bookAppointment')}</div>
+                <div className="text-sm text-gray-500">{t('dashboard.bookAppointmentDesc')}</div>
               </div>
             </Button>
             
             <Button className="justify-start h-auto p-4" variant="outline">
               <div className="text-left">
                 <HeartIcon className="h-6 w-6 mb-2" />
-                <div className="font-medium">Symptom Checker</div>
-                <div className="text-sm text-gray-500">Check your symptoms</div>
+                <div className="font-medium">{t('dashboard.symptomChecker')}</div>
+                <div className="text-sm text-gray-500">{t('dashboard.symptomCheckerDesc')}</div>
               </div>
             </Button>
             
             <Button className="justify-start h-auto p-4" variant="outline">
               <div className="text-left">
                 <BuildingStorefrontIcon className="h-6 w-6 mb-2" />
-                <div className="font-medium">Find Medicines</div>
-                <div className="text-sm text-gray-500">Search local pharmacies</div>
+                <div className="font-medium">{t('dashboard.findMedicines')}</div>
+                <div className="text-sm text-gray-500">{t('dashboard.findMedicinesDesc')}</div>
               </div>
             </Button>
             
             <Button className="justify-start h-auto p-4" variant="outline">
               <div className="text-left">
                 <PhoneIcon className="h-6 w-6 mb-2" />
-                <div className="font-medium">Emergency</div>
-                <div className="text-sm text-gray-500">Call for help</div>
+                <div className="font-medium">{t('dashboard.emergency')}</div>
+                <div className="text-sm text-gray-500">{t('dashboard.emergencyDesc')}</div>
               </div>
             </Button>
           </div>
@@ -152,7 +155,7 @@ export default function Dashboard() {
       {}
       <Card>
         <CardHeader>
-          <CardTitle>Upcoming Appointments</CardTitle>
+          <CardTitle>{t('dashboard.upcomingAppointments')}</CardTitle>
         </CardHeader>
         <CardContent>
           {mockAppointments.length > 0 ? (
@@ -179,10 +182,10 @@ export default function Dashboard() {
                     <Badge
                       variant={appointment.status === 'confirmed' ? 'success' : 'warning'}
                     >
-                      {appointment.status}
+                      {t(`appointments.${appointment.status}`)}
                     </Badge>
                     <Button size="sm">
-                      {appointment.status === 'confirmed' ? 'Join' : 'Reschedule'}
+                      {appointment.status === 'confirmed' ? t('appointments.join') : t('appointments.reschedule')}
                     </Button>
                   </div>
                 </div>
@@ -191,8 +194,8 @@ export default function Dashboard() {
           ) : (
             <div className="text-center py-8">
               <CalendarIcon className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-500">No upcoming appointments</p>
-              <Button className="mt-4">Book Your First Appointment</Button>
+              <p className="text-gray-500">{t('dashboard.noAppointments')}</p>
+              <Button className="mt-4">{t('dashboard.bookFirst')}</Button>
             </div>
           )}
         </CardContent>
@@ -201,26 +204,26 @@ export default function Dashboard() {
       {}
       <Card>
         <CardHeader>
-          <CardTitle>Health Tips for Rural Areas</CardTitle>
+          <CardTitle>{t('dashboard.healthTips')}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
             <div className="flex items-start space-x-3">
               <div className="h-2 w-2 rounded-full bg-emerald-500 mt-2" />
               <p className="text-sm text-gray-700">
-                Drink clean water and maintain hygiene to prevent waterborne diseases.
+                {t('dashboard.healthTip1')}
               </p>
             </div>
             <div className="flex items-start space-x-3">
               <div className="h-2 w-2 rounded-full bg-emerald-500 mt-2" />
               <p className="text-sm text-gray-700">
-                Keep your vaccination records updated and follow the immunization schedule.
+                {t('dashboard.healthTip2')}
               </p>
             </div>
             <div className="flex items-start space-x-3">
               <div className="h-2 w-2 rounded-full bg-emerald-500 mt-2" />
               <p className="text-sm text-gray-700">
-                Seek immediate medical attention for fever, persistent cough, or unusual symptoms.
+                {t('dashboard.healthTip3')}
               </p>
             </div>
           </div>

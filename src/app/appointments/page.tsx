@@ -12,6 +12,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
 import { Button } from '@/components/ui/Button'
 import { Badge } from '@/components/ui/Badge'
 import { Input, Textarea } from '@/components/ui/Input'
+import { useLanguage } from '@/contexts/LanguageContext'
 import { formatDateTime } from '@/lib/utils'
 import type { Appointment } from '@/types'
 
@@ -60,6 +61,7 @@ const doctors = [
 ]
 
 export default function AppointmentsPage() {
+  const { t } = useLanguage()
   const [showBookingForm, setShowBookingForm] = useState(false)
   const [formData, setFormData] = useState({
     doctorId: '',
@@ -107,12 +109,12 @@ export default function AppointmentsPage() {
       {}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900">Appointments</h1>
-          <p className="text-gray-600">Manage your medical consultations</p>
+          <h1 className="text-2xl font-semibold text-gray-900">{t('appointments.title')}</h1>
+          <p className="text-gray-600">{t('appointments.subtitle')}</p>
         </div>
         <Button onClick={() => setShowBookingForm(true)}>
           <PlusIcon className="h-4 w-4 mr-2" />
-          Book Appointment
+          {t('appointments.bookNew')}
         </Button>
       </div>
 
@@ -121,13 +123,13 @@ export default function AppointmentsPage() {
         <div className="fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center p-4 z-50">
           <Card className="w-full max-w-md">
             <CardHeader>
-              <CardTitle>Book New Appointment</CardTitle>
+              <CardTitle>{t('appointments.bookNewTitle')}</CardTitle>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Doctor
+                    {t('appointments.doctor')}
                   </label>
                   <select
                     value={formData.doctorId}
@@ -135,7 +137,7 @@ export default function AppointmentsPage() {
                     className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                     required
                   >
-                    <option value="">Select a doctor</option>
+                    <option value="">{t('appointments.selectDoctor')}</option>
                     {doctors.map(doctor => (
                       <option key={doctor.id} value={doctor.id}>
                         {doctor.name} - {doctor.specialty}
@@ -146,7 +148,7 @@ export default function AppointmentsPage() {
 
                 <div className="grid grid-cols-2 gap-4">
                   <Input
-                    label="Date"
+                    label={t('appointments.date')}
                     type="date"
                     value={formData.scheduledDate}
                     onChange={(e) => setFormData(prev => ({ ...prev, scheduledDate: e.target.value }))}
@@ -154,7 +156,7 @@ export default function AppointmentsPage() {
                     required
                   />
                   <Input
-                    label="Time"
+                    label={t('appointments.time')}
                     type="time"
                     value={formData.scheduledTime}
                     onChange={(e) => setFormData(prev => ({ ...prev, scheduledTime: e.target.value }))}
@@ -164,7 +166,7 @@ export default function AppointmentsPage() {
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Consultation Type
+                    {t('appointments.consultationType')}
                   </label>
                   <div className="grid grid-cols-3 gap-2">
                     <button
@@ -177,7 +179,7 @@ export default function AppointmentsPage() {
                       }`}
                     >
                       <VideoCameraIcon className="h-5 w-5 mx-auto mb-1" />
-                      <div className="text-xs">Video</div>
+                      <div className="text-xs">{t('appointments.video')}</div>
                     </button>
                     <button
                       type="button"
@@ -189,7 +191,7 @@ export default function AppointmentsPage() {
                       }`}
                     >
                       <MicrophoneIcon className="h-5 w-5 mx-auto mb-1" />
-                      <div className="text-xs">Audio</div>
+                      <div className="text-xs">{t('appointments.audio')}</div>
                     </button>
                     <button
                       type="button"
@@ -201,14 +203,14 @@ export default function AppointmentsPage() {
                       }`}
                     >
                       <CalendarIcon className="h-5 w-5 mx-auto mb-1" />
-                      <div className="text-xs">Message</div>
+                      <div className="text-xs">{t('appointments.message')}</div>
                     </button>
                   </div>
                 </div>
 
                 <Textarea
-                  label="Symptoms"
-                  placeholder="Describe your symptoms..."
+                  label={t('appointments.symptoms')}
+                  placeholder={t('appointments.symptomsPlaceholder')}
                   value={formData.symptoms}
                   onChange={(e) => setFormData(prev => ({ ...prev, symptoms: e.target.value }))}
                   rows={3}
@@ -216,8 +218,8 @@ export default function AppointmentsPage() {
                 />
 
                 <Textarea
-                  label="Additional Notes"
-                  placeholder="Any additional information..."
+                  label={t('appointments.additionalNotes')}
+                  placeholder={t('appointments.notesPlaceholder')}
                   value={formData.notes}
                   onChange={(e) => setFormData(prev => ({ ...prev, notes: e.target.value }))}
                   rows={2}
@@ -225,14 +227,14 @@ export default function AppointmentsPage() {
 
                 <div className="flex gap-3">
                   <Button type="submit" className="flex-1">
-                    Book Appointment
+                    {t('appointments.book')}
                   </Button>
                   <Button 
                     type="button" 
                     variant="outline" 
                     onClick={() => setShowBookingForm(false)}
                   >
-                    Cancel
+                    {t('appointments.cancel')}
                   </Button>
                 </div>
               </form>
@@ -244,7 +246,7 @@ export default function AppointmentsPage() {
       {}
       <Card>
         <CardHeader>
-          <CardTitle>Upcoming Appointments</CardTitle>
+          <CardTitle>{t('appointments.upcoming')}</CardTitle>
         </CardHeader>
         <CardContent>
           {upcomingAppointments.length > 0 ? (
@@ -274,24 +276,24 @@ export default function AppointmentsPage() {
                     </div>
                     <div className="flex items-center space-x-3">
                       <Badge variant={getStatusColor(appointment.status)}>
-                        {appointment.status}
+                        {t(`appointments.${appointment.status}`)}
                       </Badge>
                       {appointment.status === 'confirmed' && (
-                        <Button size="sm">Join</Button>
+                        <Button size="sm">{t('appointments.join')}</Button>
                       )}
                     </div>
                   </div>
                   
                   {appointment.symptoms && (
                     <div className="mt-3">
-                      <p className="text-sm font-medium text-gray-700">Symptoms:</p>
+                      <p className="text-sm font-medium text-gray-700">{t('appointments.symptoms')}:</p>
                       <p className="text-sm text-gray-600">{appointment.symptoms}</p>
                     </div>
                   )}
                   
                   {appointment.notes && (
                     <div className="mt-2">
-                      <p className="text-sm font-medium text-gray-700">Notes:</p>
+                      <p className="text-sm font-medium text-gray-700">{t('common.notes')}:</p>
                       <p className="text-sm text-gray-600">{appointment.notes}</p>
                     </div>
                   )}
@@ -301,9 +303,9 @@ export default function AppointmentsPage() {
           ) : (
             <div className="text-center py-8">
               <CalendarIcon className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-              <p className="text-gray-500">No upcoming appointments</p>
+              <p className="text-gray-500">{t('dashboard.noAppointments')}</p>
               <Button className="mt-4" onClick={() => setShowBookingForm(true)}>
-                Book Your First Appointment
+                {t('dashboard.bookFirst')}
               </Button>
             </div>
           )}
@@ -313,7 +315,7 @@ export default function AppointmentsPage() {
       {}
       <Card>
         <CardHeader>
-          <CardTitle>Past Appointments</CardTitle>
+          <CardTitle>{t('appointments.past')}</CardTitle>
         </CardHeader>
         <CardContent>
           {pastAppointments.length > 0 ? (
@@ -338,20 +340,20 @@ export default function AppointmentsPage() {
                       </div>
                     </div>
                     <Badge variant={getStatusColor(appointment.status)}>
-                      {appointment.status}
+                      {t(`appointments.${appointment.status}`)}
                     </Badge>
                   </div>
                   
                   {appointment.symptoms && (
                     <div className="mt-3">
-                      <p className="text-sm font-medium text-gray-700">Symptoms:</p>
+                      <p className="text-sm font-medium text-gray-700">{t('appointments.symptoms')}:</p>
                       <p className="text-sm text-gray-600">{appointment.symptoms}</p>
                     </div>
                   )}
                   
                   {appointment.notes && (
                     <div className="mt-2">
-                      <p className="text-sm font-medium text-gray-700">Treatment:</p>
+                      <p className="text-sm font-medium text-gray-700">{t('appointments.treatment')}:</p>
                       <p className="text-sm text-gray-600">{appointment.notes}</p>
                     </div>
                   )}
