@@ -7,6 +7,7 @@ import {
   HeartIcon, 
   BuildingStorefrontIcon,
   PhoneIcon,
+  ChatBubbleLeftEllipsisIcon,
   ExclamationTriangleIcon 
 } from '@heroicons/react/24/outline'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
@@ -146,6 +147,14 @@ export default function Dashboard() {
                 <PhoneIcon className="h-6 w-6 mb-2" />
                 <div className="font-medium">{t('dashboard.emergency')}</div>
                 <div className="text-sm text-gray-500">{t('dashboard.emergencyDesc')}</div>
+              </div>
+            </Button>
+
+            <Button className="justify-start h-auto p-4" variant="outline">
+              <div className="text-left">
+                <ChatBubbleLeftEllipsisIcon className="h-6 w-6 mb-2" />
+                <div className="font-medium">{t('dashboard.aiSupport')}</div>
+                <div className="text-sm text-gray-500">{t('dashboard.aiSupportDesc')}</div>
               </div>
             </Button>
           </div>

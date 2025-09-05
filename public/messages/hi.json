@@ -18,6 +18,8 @@
     "findMedicinesDesc": "स्थानीय फार्मेसी खोजें",
     "emergency": "आपातकाल",
     "emergencyDesc": "सहायता के लिए कॉल करें",
+  "aiSupport": "एआई सहायता",
+  "aiSupportDesc": "एआई-चालित स्वास्थ्य मार्गदर्शन प्राप्त करें",
     "upcomingAppointments": "आगामी अपॉइंटमेंट",
     "noAppointments": "कोई आगामी अपॉइंटमेंट नहीं",
     "bookFirst": "अपना पहला अपॉइंटमेंट बुक करें",

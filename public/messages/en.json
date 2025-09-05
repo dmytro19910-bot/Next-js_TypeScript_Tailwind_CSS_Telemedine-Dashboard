@@ -18,6 +18,8 @@
     "findMedicinesDesc": "Search local pharmacies",
     "emergency": "Emergency",
     "emergencyDesc": "Call for help",
+  "aiSupport": "AI Support",
+  "aiSupportDesc": "Get AI-powered health guidance",
     "upcomingAppointments": "Upcoming Appointments",
     "noAppointments": "No upcoming appointments",
     "bookFirst": "Book Your First Appointment",
