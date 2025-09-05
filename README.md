@@ -1,3 +1,5 @@
+## Link: http://myswasthya.netlify.app/
+---
 # Telemedicine Frontend
 
 A Next.js (TypeScript) frontend for a telemedicine project. This repo uses Next.js, Tailwind CSS, and some popular UI libraries to build a responsive, accessible interface for appointments, records, profiles and pharmacies.
