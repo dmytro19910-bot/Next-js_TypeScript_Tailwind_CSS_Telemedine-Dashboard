@@ -63,7 +63,7 @@ Key libraries and utilities:
 - `next-pwa` ^5 + `workbox-webpack-plugin` ^7 — PWA/offline support
 - `class-variance-authority`, `clsx` — utility helpers for class names and CVA patterns
 
-## 🌐 Multilingual Support
+## Multilingual Support
 
 The application supports three languages with real-time switching:
 
